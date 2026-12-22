@@ -300,7 +300,7 @@ urllib3==2.8.0
 uuid_utils==0.17.0
 uvicorn==0.52.4
 watchfiles==1.2.0
-wcmatch==11.0.1
+wcmatch==13.0
 wcwidth==0.8.3
 websocket-client==1.9.2
 websockets==15.0.1
