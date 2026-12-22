@@ -283,7 +283,7 @@ torch==2.14.0
 torchvision==0.29.0
 tqdm==4.70.0
 traitlets==5.16.1
-transformers==5.16.1
+transformers==5.25.0
 trio==0.34.0
 trio-websocket==0.12.2
 triton==3.8.0
