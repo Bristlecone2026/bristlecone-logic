@@ -25,7 +25,7 @@ class M2MPaymentMiddleware(BaseHTTPMiddleware):
         path = request.url.path
 
         # Only gate operational tool execution routes
-        if not path.startswith("/tools/"):
+        if not path.startswith("/tools/") or path.startswith("/tools/xrpl/"):
             return await call_next(request)
 
         # Bypass EVM checks if already verified via Xylem (XRPL claim)

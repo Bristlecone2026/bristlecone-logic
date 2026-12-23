@@ -194,7 +194,32 @@ app.include_router(admin_router, prefix="/api/v1")
 app.include_router(sandbox_router)
 
 app.add_middleware(M2MPaymentMiddleware)
-app.add_middleware(XRPLClaimMiddleware)
+# Replaced legacy PayChannel gate with x402-xrpl + T54 facilitator:
+# app.add_middleware(XRPLClaimMiddleware)
+
+from x402_xrpl.server import require_payment
+
+_XRPL_TOOL_PRICING = {
+    "/tools/xrpl/orderbook-depth": ("2000", "XRPL orderbook depth snapshot"),
+    "/tools/xrpl/amm-arb-quote": ("5000", "XRPL AMM arbitrage quote"),
+    "/tools/xrpl/ticket-pool": ("1000", "XRPL ticket pool lookup"),
+}
+_xrpl_source_tag = os.getenv("XRPL_SOURCE_TAG")
+_xrpl_extra = {"sourceTag": int(_xrpl_source_tag)} if _xrpl_source_tag else None
+
+for _path, (_price_drops, _desc) in _XRPL_TOOL_PRICING.items():
+    app.middleware("http")(
+        require_payment(
+            path=_path,
+            price=_price_drops,
+            pay_to_address=os.getenv("XRPL_PAY_TO", os.getenv("XRPL_TREASURY_ADDRESS")),
+            facilitator_url=os.getenv("XRPL_FACILITATOR_URL", "https://xrpl-facilitator-testnet.t54.ai"),
+            network=os.getenv("XRPL_NETWORK", "xrpl:1"),
+            asset="XRP",
+            description=_desc,
+            extra=_xrpl_extra,
+        )
+    )
 
 # -----------------------------------------------------------------------------
 # Hardened SSRF & DNS Pre-Flight Validation Engine
