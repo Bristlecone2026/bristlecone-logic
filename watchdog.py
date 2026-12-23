@@ -7,7 +7,7 @@ import urllib.request
 import urllib.error
 
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
-HEALTH_URL = "http://127.0.0.1:8000/api/v1/health"
+HEALTH_URL = "http://127.0.0.1:8000/health"
 CHECK_INTERVAL_SECONDS = 30
 FAILURE_THRESHOLD = 2
 
