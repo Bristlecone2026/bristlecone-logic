@@ -1,6 +1,5 @@
 from app.layer4_ledgers.xrpl_tools import router as xrpl_tools_router
 from app.middleware.m2m_payment import M2MPaymentMiddleware
-from app.middleware.xrpl_claim import XRPLClaimMiddleware
 import os
 import ast
 import json
@@ -195,7 +194,6 @@ app.include_router(sandbox_router)
 
 app.add_middleware(M2MPaymentMiddleware)
 # Replaced legacy PayChannel gate with x402-xrpl + T54 facilitator:
-# app.add_middleware(XRPLClaimMiddleware)
 
 from x402_xrpl.server import require_payment
 
