@@ -82,7 +82,7 @@ shellingham==1.5.4
 six==1.17.0
 slowapi==0.1.9
 sniffio==1.3.1
-soupsieve==2.9.2
+soupsieve==4.0
 SQLAlchemy==2.0.52
 starlette>=0.37.2,<0.42.0
 toolz==1.1.0
