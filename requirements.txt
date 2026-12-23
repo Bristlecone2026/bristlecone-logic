@@ -58,7 +58,7 @@ packaging==24.2
 parsimonious==0.10.0
 prometheus_client>=0.21,<0.22
 propcache==0.5.2
-protobuf==4.25.9
+protobuf==5.29.6
 py-ecc==8.0.0
 pycparser==3.0
 pycryptodome==3.23.0
